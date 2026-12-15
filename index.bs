@@ -478,7 +478,7 @@ in a [=/Realm=] |realm|:
   :: Returns a {{File}} representing the state on disk of the [=file entry=]
      [=locate an entry|locatable=] by |handle|'s [=FileSystemHandle/locator=].
      If the file on disk changes or is removed after this method is called, the returned
-     {{File}} object will no longer be readable, as described in [[FileAPI#ErrorAndException]].
+     {{File}} object will no longer be readable.
 </div>
 
 <div algorithm>
