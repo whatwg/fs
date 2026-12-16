@@ -66,7 +66,7 @@ A <dfn export id="entry">file system entry</dfn> is either a [=file entry=] or a
 
 Each [=/file system entry=] has an associated
 <dfn for="file system entry" id=entry-query-access>query access</dfn>
-algorithm, which takes "`read`" or "`readwrite`" <var ignore>mode</var> and
+algorithm, which takes <var ignore>mode</var> ("`read`" or "`readwrite`") and
 returns a [=/file system access result=].
 Unless specified otherwise it returns a [=/file system access result=] with a
 [=file system access result/permission state=] of "{{PermissionState/denied}}"
@@ -74,7 +74,7 @@ and with an [=file system access result/error name=] of the empty string.
 
 Each [=/file system entry=] has an associated
 <dfn for="file system entry" id=entry-request-access>request access</dfn>
-algorithm, which takes "`read`" or "`readwrite`" <var ignore>mode</var> and
+algorithm, which takes <var ignore>mode</var> ("`read`" or "`readwrite`") and
 returns a [=/file system access result=].
 Unless specified otherwise it returns a [=/file system access result=] with a
 [=file system access result/permission state=] of "{{PermissionState/denied}}"
@@ -137,8 +137,8 @@ result of [=starting a new parallel queue=]. This queue is to be used for all
 file system operations.
 
 <div algorithm>
-To <dfn for="file entry/lock">take</dfn> a [=file entry/lock=] with a |value| of
-"`exclusive`" or "`shared`" on a given [=file entry=] |file|:
+To <dfn for="file entry/lock">take</dfn> a [=file entry/lock=] with |value|
+("`exclusive`" or "`shared`") on |file| (a [=file entry=]):
 
 1. Let |lock| be the |file|'s [=file entry/lock=].
 1. Let |count| be the |file|'s [=file entry/shared lock count=].
@@ -161,8 +161,8 @@ Note: These steps have to be run on the [=file system queue=].
 </div>
 
 <div algorithm>
-To <dfn for="file entry/lock">release</dfn> a [=file entry/lock=] on a given
-[=file entry=] |file|:
+To <dfn for="file entry/lock">release</dfn> a [=file entry/lock=] on
+|file| (a [=file entry=]):
 
 1. Let |lock| be the |file|'s associated [=file entry/lock=].
 1. Let |count| be the |file|'s [=file entry/shared lock count=].
@@ -204,8 +204,8 @@ if |a| and |b| are backed by the same file or directory on the local file system
 
 <div algorithm>
 
-To <dfn for="file system locator" id=locator-resolve>resolve</dfn> a
-[=/file system locator=] |child| relative to a [=directory locator=] |root|:
+To <dfn for="file system locator" id=locator-resolve>resolve</dfn>
+|child| (a [=/file system locator=]) relative to |root| (a [=directory locator=]):
 
 1. Let |result| be [=a new promise=].
 1. [=Enqueue the following steps=] to the [=file system queue=]:
@@ -270,9 +270,9 @@ a [=/file system locator=] |b| if
 |a|'s [=file system locator/path=] is [=the same path as=] |b|'s [=file system locator/path=].
 
 <div algorithm>
-The <dfn export data-lt="locating an entry">locate an entry</dfn> algorithm given a
-[=/file system locator=] |locator| runs an [=implementation-defined=] series of steps adhering to
-these constraints:
+The <dfn export data-lt="locating an entry">locate an entry</dfn> algorithm given
+|locator| (a [=/file system locator=]) runs an [=implementation-defined=] series of steps adhering
+to these constraints:
 
 - If |locator| is a [=file locator=], they return a [=file entry=] or null.
 - If |locator| is a [=directory locator=], they return a [=directory entry=] or null.
@@ -286,8 +286,8 @@ these constraints:
 
 <div algorithm>
 The <dfn export data-lt="getting the locator">get the locator</dfn> algorithm given
-[=/file system entry=] |entry| runs an [=implementation-defined=] series of steps adhering to these
-constraints:
+|entry| (a [=/file system entry=]) runs an [=implementation-defined=] series of steps adhering to
+these constraints:
 
 - If |entry| is a [=file entry=], they return a [=file locator=].
 - If |entry| is a [=directory entry=], they return a [=directory locator=].
@@ -438,7 +438,7 @@ Note: A {{FileSystemFileHandle}}'s associated [=FileSystemHandle/locator=]'s
 <div algorithm>
 To
 <dfn data-lt="creating a child FileSystemFileHandle">create a child `FileSystemFileHandle`</dfn>
-given a [=directory locator=] |parentLocator| and a string |name| in a [=/Realm=] |realm|:
+given |parentLocator| (a [=directory locator=]) and |name| (a string) in |realm| (a [=/Realm=]):
 
 1. Let |handle| be a [=new=] {{FileSystemFileHandle}} in |realm|.
 1. Let |childType| be "{{FileSystemHandleKind/file}}".
@@ -456,8 +456,8 @@ given a [=directory locator=] |parentLocator| and a string |name| in a [=/Realm=
 <div algorithm>
 To
 <dfn export data-lt="creating a new FileSystemFileHandle">create a new `FileSystemFileHandle`</dfn>
-given a [=/file system root=] |root| and a [=/file system path=] |path|
-in a [=/Realm=] |realm|:
+given |root| (a [=/file system root=]) and |path| (a [=/file system path=])
+in |realm| (a [=/Realm=]):
 
 1. Let |handle| be a [=new=] {{FileSystemFileHandle}} in |realm|.
 1. Set |handle|'s [=FileSystemHandle/locator=] to a [=/file system locator=] whose
@@ -693,7 +693,7 @@ Note: A {{FileSystemDirectoryHandle}}'s associated [=FileSystemHandle/locator=]'
 <div algorithm>
 To
 <dfn data-lt="creating a child FileSystemDirectoryHandle">create a child `FileSystemDirectoryHandle`</dfn>
-given a [=directory locator=] |parentLocator| and a string |name| in a [=/Realm=] |realm|:
+given |parentLocator| (a [=directory locator=]) and |name| (a string) in |realm| (a [=/Realm=]):
 
 1. Let |handle| be a [=new=] {{FileSystemDirectoryHandle}} in |realm|.
 1. Let |childType| be "{{FileSystemHandleKind/directory}}".
@@ -711,8 +711,8 @@ given a [=directory locator=] |parentLocator| and a string |name| in a [=/Realm=
 <div algorithm>
 To
 <dfn export data-lt="creating a new FileSystemDirectoryHandle">create a new `FileSystemDirectoryHandle`</dfn>
-given a [=/file system root=] |root| and a [=/file system path=] |path|
-in a [=/Realm=] |realm|:
+given |root| (a [=/file system root=]) and |path| (a [=/file system path=])
+in |realm| (a [=/Realm=]):
 
 1. Let |handle| be a [=new=] {{FileSystemDirectoryHandle}} in |realm|.
 1. Set |handle|'s [=FileSystemHandle/locator=] to a [=/file system locator=] whose
@@ -743,17 +743,17 @@ Issue(15): In the future we might want to add arguments to the async_iterable de
 support for example recursive iteration.
 
 <div algorithm="iterator initialization">
-The [=asynchronous iterator initialization steps=] for a
-{{FileSystemDirectoryHandle}} <var ignore>handle</var>
-and its async iterator |iterator| are:
+The [=asynchronous iterator initialization steps=] for
+<var ignore>handle</var> (a {{FileSystemDirectoryHandle}})
+and |iterator| (an async iterator) are:
 
 1. Set |iterator|'s <dfn for="FileSystemDirectoryHandle-iterator">past results</dfn> to an empty [=/set=].
 
 </div>
 
 <div algorithm="next iteration result">
-To [=get the next iteration result=] for a {{FileSystemDirectoryHandle}} |handle|
-and its async iterator |iterator|:
+To [=get the next iteration result=] for |handle| (a {{FileSystemDirectoryHandle}})
+and |iterator| (an async iterator):
 
 1. Let |promise| be [=a new promise=].
 1. [=Enqueue the following steps=] to the [=file system queue=]:
@@ -1150,7 +1150,7 @@ Similarly, when piping a {{ReadableStream}} into a {{FileSystemWritableFileStrea
 <div algorithm>
 To
 <dfn local-lt="creating a new FileSystemWritableFileStream">create a new `FileSystemWritableFileStream`</dfn>
-given a [=file entry=] |file| in a [=/Realm=] |realm|:
+given |file| (a [=file entry=]) in |realm| (a [=/Realm=]):
 
 1. Let |stream| be a [=new=] {{FileSystemWritableFileStream}} in |realm|.
 1. Set |stream|'s [=FileSystemWritableFileStream/[[file]]=] to |file|.
@@ -1204,7 +1204,7 @@ given a [=file entry=] |file| in a [=/Realm=] |realm|:
 
 <div algorithm>
 The <dfn>write a chunk</dfn> algorithm,
-given a {{FileSystemWritableFileStream}} |stream| and |chunk|,
+given |stream| (a {{FileSystemWritableFileStream}}) and |chunk|,
 runs these steps:
 
 1. Let |input| be the result of [=converted to an IDL value|converting=] |chunk| to a {{FileSystemWriteChunkType}}.
@@ -1450,7 +1450,7 @@ A {{FileSystemSyncAccessHandle}} has a <dfn for="FileSystemSyncAccessHandle">fil
 <div algorithm>
 To
 <dfn local-lt="creating a new FileSystemSyncAccessHandle">create a new `FileSystemSyncAccessHandle`</dfn>
-given a [=file entry=] |file| in a [=/Realm=] |realm|:
+given |file| (a [=file entry=]) in |realm| (a [=/Realm=]):
 
 1. Let |handle| be a [=new=] {{FileSystemSyncAccessHandle}} in |realm|.
 1. Set |handle|'s [=FileSystemSyncAccessHandle/[[file]]=] to |file|.
