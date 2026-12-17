@@ -478,7 +478,7 @@ in a [=/Realm=] |realm|:
   :: Returns a {{File}} representing the state on disk of the [=file entry=]
      [=locate an entry|locatable=] by |handle|'s [=FileSystemHandle/locator=].
      If the file on disk changes or is removed after this method is called, the returned
-     {{File}} object will likely be no longer readable.
+     {{File}} object will no longer be readable.
 </div>
 
 <div algorithm>
@@ -504,7 +504,7 @@ The <dfn method for=FileSystemFileHandle>getFile()</dfn> method steps are:
 
     1. Let |f| be a new {{File}}.
     1. Set |f|'s <a spec=FileAPI>snapshot state</a> to the current state of |entry|.
-    1. Set |f|'s underlying byte sequence to a copy of |entry|'s [=binary data=].
+    1. Set |f|'s underlying byte sequence to |entry|'s [=binary data=].
     1. Set |f|'s {{File/name}} to |entry|'s [=file system entry/name=].
     1. Set |f|'s {{File/lastModified}} to |entry|'s [=file entry/modification timestamp=].
     1. Set |f|'s {{Blob/type}} to an [=implementation-defined=] value, based on
