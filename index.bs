@@ -1258,7 +1258,7 @@ runs these steps:
          bytes of |stream|'s[=[[buffer]]=].
       1. Let |tail| be an empty [=byte sequence=].
       1. If |writePosition| + |dataBytes|'s [=byte sequence/length=] is smaller than |oldSize|:
-         1. Let |tail| be a [=byte sequence=] containing the last
+         1. Set |tail| to a [=byte sequence=] containing the last
             |oldSize| - (|writePosition| + |dataBytes|'s [=byte sequence/length=])
             bytes of |stream|'s [=[[buffer]]=].
       1. Set |stream|'s [=[[buffer]]=] to the concatenation of
