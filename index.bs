@@ -759,6 +759,11 @@ and its async iterator |iterator|:
 1. [=Enqueue the following steps=] to the [=file system queue=]:
   1. Let |directory| be the result of [=locating an entry=]
      given |handle|'s [=FileSystemHandle/locator=].
+  1. If |directory| is `null`:
+    1. [=Queue a storage task=] with |handle|'s [=relevant global object=] to
+       [=/reject=] |promise| with a "{{NotFoundError}}" {{DOMException}}.
+    1. Abort these steps.
+  1. [=Assert=]: |directory| is a [=directory entry=].
   1. Let |accessResult| be the result of running |directory|'s
      [=file system entry/query access=] given "`read`".
 
@@ -767,11 +772,7 @@ and its async iterator |iterator|:
     1. If |accessResult|'s [=file system access result/permission state=]
        is not "{{PermissionState/granted}}", [=/reject=] |promise| with a
        {{DOMException}} of |accessResult|'s
-       [=file system access result/error name=] and abort these steps.:
-
-    1. If |directory| is `null`, [=/reject=] |promise| with a
-       "{{NotFoundError}}" {{DOMException}} and abort these steps.
-      1. [=Assert=]: |directory| is a [=directory entry=].
+       [=file system access result/error name=] and abort these steps.
 
     1. Let |child| be a [=/file system entry=] in
        |directory|'s [=directory entry/children=], such that
