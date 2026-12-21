@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: File System
 Shortname: fs
-Text Macro: TWITTER whatfilesystem
 Text Macro: LATESTRD 2025-09
 Abstract: File System defines infrastructure for file systems as well as their API.
 Translation: ja https://triple-underscore.github.io/fs-ja.html
