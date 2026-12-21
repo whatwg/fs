@@ -1068,16 +1068,16 @@ if (relative_path === null) {
 } else {
     // relative_path is an array of names, giving the relative path
     // from dir_ref to the file that is represented by file_ref:
-    assert relative_path.pop() === file_ref.name;
+    console.assert(relative_path.pop() === file_ref.name);
 
     let entry = dir_ref;
     for (const name of relative_path) {
-        entry = await entry.getDirectory(name);
+        entry = await entry.getDirectoryHandle(name);
     }
-    entry = await entry.getFile(file_ref.name);
+    entry = await entry.getFileHandle(file_ref.name);
 
     // Now |entry| will represent the same file on disk as |file_ref|.
-    assert await entry.isSameEntry(file_ref) === true;
+    console.assert(await entry.isSameEntry(file_ref) === true);
 }
 </xmp>
 </div>
