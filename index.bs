@@ -208,12 +208,11 @@ To <dfn for="file system locator" id=locator-resolve>resolve</dfn>
 
 1. Let |result| be [=a new promise=].
 1. [=Enqueue the following steps=] to the [=file system queue=]:
-  1. If |child|'s [=FileSystemHandle/locator=]'s [=file system locator/root=]
-     is not |root|'s [=FileSystemHandle/locator=]'s [=file system locator/root=],
+  1. If |child|'s [=file system locator/root=] is not |root|'s [=file system locator/root=],
      [=/resolve=] |result| with null, and abort these steps.
 
-  1. Let |childPath| be |child|'s [=FileSystemHandle/locator=]'s [=file system locator/path=].
-  1. Let |rootPath| be |root|'s [=FileSystemHandle/locator=]'s [=file system locator/path=].
+  1. Let |childPath| be |child|'s [=file system locator/path=].
+  1. Let |rootPath| be |root|'s [=file system locator/path=].
   1. If |childPath| is [=the same path as=] |rootPath|,
      [=/resolve=] |result| with « », and abort these steps.
 
@@ -226,7 +225,7 @@ To <dfn for="file system locator" id=locator-resolve>resolve</dfn>
 
   1. Let |relativePath| be « ».
   1. [=list/For each=] |index| of [=the range=] from |rootPath|'s [=list/size=]
-     to |rootPath|'s [=list/size=], exclusive,
+     to |childPath|'s [=list/size=], exclusive,
      [=list/append=] |childPath|.\[[|index|]] to |relativePath|.
 
   1. [=/Resolve=] |result| with |relativePath|.
