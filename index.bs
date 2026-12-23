@@ -475,7 +475,7 @@ in |realm| (a [=/Realm=]):
 <div class="note domintro">
   : <var ignore>file</var> = await |fileHandle| . {{FileSystemFileHandle/getFile()}}
   :: Returns a {{File}} representing the state on disk of the [=file entry=]
-     [=locate an entry|locatable=] by |handle|'s [=FileSystemHandle/locator=].
+     [=locate an entry|locatable=] by |fileHandle|'s [=FileSystemHandle/locator=].
      If the file on disk changes or is removed after this method is called, the returned
      {{File}} object will no longer be readable.
 </div>
