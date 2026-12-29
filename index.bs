@@ -254,7 +254,7 @@ A <dfn export>file system root</dfn> is an opaque [=string=] whose value is
 [=implementation-defined=].
 
 <p class=example id=example-locator>For a [=/file system locator=] |locator|
-whichs [=locate an entry|locates to=] a [=file entry=] |entry| that conceptually
+which [=locate an entry|locates to=] a [=file entry=] |entry| that conceptually
 exists at the path `data/drafts/example.txt` relative to the root directory of
 a [=/bucket file system=],
 |locator|'s [=file system locator/kind=] has to be "{{FileSystemHandleKind/file}}",
@@ -1289,7 +1289,7 @@ runs these steps:
       1. Let |oldSize| be |stream|'s [=[[buffer]]=]'s [=byte sequence/length=].
       1. If |newSize| is larger than |oldSize|:
          1. Set |stream|'s [=[[buffer]]=] to a [=byte sequence=] formed by
-            concating |stream|'s [=[[buffer]]=] with a [=byte sequence=]
+            concatenating |stream|'s [=[[buffer]]=] with a [=byte sequence=]
             containing |newSize|-|oldSize| `0x00` bytes.
          1. If the operation in the previous step failed due to exceeding the [=storage quota=],
             [=/reject=] |p| with a {{QuotaExceededError}} and abort these steps,
@@ -1336,7 +1336,7 @@ runs these steps:
   : await |stream| . {{FileSystemWritableFileStream/write()|write}}({
       {{WriteParams/type}}: "{{WriteCommandType/seek}}",
       {{WriteParams/position}}: |position| })
-  :: Updates the current file cursor offset the |position| bytes from the top of the file.
+  :: Updates the current file cursor offset to |position| bytes from the top of the file.
 
   : await |stream| . {{FileSystemWritableFileStream/write()|write}}({
       {{WriteParams/type}}: "{{WriteCommandType/truncate}}",
@@ -1348,7 +1348,7 @@ runs these steps:
      If the cursor is smaller than |size|, it remains unchanged. If the cursor is larger than
      |size|, it is set to |size| to ensure that subsequent writes do not error.
 
-     No changes are written to the actual file until on disk until the stream has been closed.
+     No changes are written to the actual file on disk until the stream has been closed.
      Changes are typically written to a temporary file instead.
 </div>
 
@@ -1367,7 +1367,7 @@ The <dfn method for=FileSystemWritableFileStream>write(|data|)</dfn> method step
 
 <div class="note domintro">
   : await |stream| . {{FileSystemWritableFileStream/seek()|seek}}(|position|)
-  :: Updates the current file cursor offset the |position| bytes from the top of the file.
+  :: Updates the current file cursor offset to |position| bytes from the top of the file.
 </div>
 
 <div algorithm>
@@ -1393,7 +1393,7 @@ The <dfn method for=FileSystemWritableFileStream>seek(|position|)</dfn> method s
      If the cursor is smaller than |size|, it remains unchanged. If the cursor is larger than
      |size|, it is set to |size| to ensure that subsequent writes do not error.
 
-     No changes are written to the actual file until on disk until the stream has been closed.
+     No changes are written to the actual file on disk until the stream has been closed.
      Changes are typically written to a temporary file instead.
 </div>
 
