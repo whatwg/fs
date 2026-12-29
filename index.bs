@@ -949,7 +949,7 @@ The <dfn method for=FileSystemDirectoryHandle>getDirectoryHandle(|name|, |option
            <a>creating a child `FileSystemDirectoryHandle`</a> with
            |locator| and |child|'s [=file system entry/name=] in |realm| and
            abort these steps.
-    1. If |options|["{{FileSystemGetFileOptions/create}}"] is false:
+    1. If |options|["{{FileSystemGetDirectoryOptions/create}}"] is false:
       1. [=/Reject=] |result| with a "{{NotFoundError}}" {{DOMException}} and
          abort these steps.
     1. Let |child| be a new [=directory entry=] whose [=query access=] and
