@@ -1470,7 +1470,9 @@ given |file| (a [=file entry=]) in |realm| (a [=/Realm=]):
 Issue(35): Specify how Access Handles should react when reading from a file that has been modified externally.
 
 <div algorithm>
-The <dfn method for=FileSystemSyncAccessHandle>read(|buffer|, {{FileSystemReadWriteOptions}}: |options|)</dfn> method steps are:
+The <dfn method for=FileSystemSyncAccessHandle lt="read(buffer, options)"
+oldids="dom-filesystemsyncaccesshandle-read-buffer-filesystemreadwriteoptions-options">read(|buffer|,
+{{FileSystemReadWriteOptions}}: |options|)</dfn> method steps are:
 
 1. If [=this=]'s [=[[state]]=] is "`closed`",
    [=throw=] an "{{InvalidStateError}}" {{DOMException}}.
@@ -1512,7 +1514,9 @@ The <dfn method for=FileSystemSyncAccessHandle>read(|buffer|, {{FileSystemReadWr
 
 <!-- TODO(fivedots): Figure out how to properly check the available storage quota (in this method and others) by passing the right storage shelf. -->
 <div algorithm>
-The <dfn method for=FileSystemSyncAccessHandle>write(|buffer|, {{FileSystemReadWriteOptions}}: |options|)</dfn> method steps are:
+The <dfn method for=FileSystemSyncAccessHandle lt="write(buffer, options)"
+oldids="dom-filesystemsyncaccesshandle-write-buffer-filesystemreadwriteoptions-options">write(|buffer|,
+{{FileSystemReadWriteOptions}}: |options|)</dfn> method steps are:
 
 1. If [=this=]'s [=[[state]]=] is "`closed`",
    [=throw=] an "{{InvalidStateError}}" {{DOMException}}.
