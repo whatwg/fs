@@ -89,7 +89,7 @@ It has the following [=struct/items=]:
 : <dfn for="file system access result">error name</dfn>
 :: A [=string=] which must be the empty string if
    [=file system access result/permission state=] is
-   "{{PermissionState/granted}}"; otherwise an
+   "{{PermissionState/granted}}"; otherwise a
    [=DOMException/name=] listed in the <a>`DOMException` names table</a>.
    It is expected that in most cases when
    [=file system access result/permission state=] is not
